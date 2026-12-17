@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BakarCipher - Cryptographically Secure Strong Password Generator</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Generate cryptographically secure, random passwords with BakarCipher. Includes strength indicators, crack time estimation, password history, and a modern cybersecurity-themed UI.">
+    <meta name="keywords" content="password generator, secure password, crypto random, bakarcipher, strength meter, entropy calculator">
+    <meta name="author" content="Malik Abubakar Ali">
+    
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="BakarCipher - Strong Password Generator">
+    <meta property="og:description" content="Secure, fast, and feature-rich password generator utilizing window.crypto.">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <!-- Header Panel -->
+        <header class="glass-panel">
+            <div class="logo-area">
+                <!-- Cyber Shield Logo Icon -->
+                <svg class="logo-icon" viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+                    <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 6c1.66 0 3 1.34 3 3 0 1.09-.59 2.04-1.46 2.56l.46 2.44h-4l.46-2.44C9.59 12.04 9 11.09 9 9c0-1.66 1.34-3 3-3z"/>
+                </svg>
+                <h1 class="logo-text">BakarCipher</h1>
+            </div>
+            
+            <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle Dark/Light Theme">
+                <!-- Sun Icon -->
+                <svg class="sun-icon" viewBox="0 0 24 24">
+                    <path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58c-.39-.39-1.03-.39-1.41 0s-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37c-.39-.39-1.03-.39-1.41 0s-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41l-1.06-1.06zm1.06-10.96c.39-.39.39-1.03 0-1.41s-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.01c.39-.39.39-1.03 0-1.41s-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/>
+                </svg>
+                <!-- Moon Icon -->
+                <svg class="moon-icon" viewBox="0 0 24 24">
+                    <path d="M12.3 2a10 10 0 0 0-1.9 14 10 10 0 0 0 14-1.9 1 1 0 0 1 .8.8 10 10 0 1 1-13.7-13.7 1 1 0 0 1 .8.8z"/>
+                </svg>
+            </button>
+        </header>
+
+        <!-- Main Workspace Dashboard Grid -->
+        <main class="main-grid">
+            
+            <!-- Left Side: Controls & Output -->
+            <div class="left-column" style="display: flex; flex-direction: column; gap: 2rem;">
+                
+                <!-- Output Section -->
+                <section class="glass-panel output-section">
+                    <div class="output-container">
+                        <div id="password-display" class="password-display" aria-live="polite">
+                            <span class="password-placeholder">Click Generate Below</span>
+                        </div>
+                        <div class="output-actions">
+                            <!-- Show / Hide Button -->
+                            <button id="toggle-visibility-btn" class="btn-icon" aria-label="Toggle Password Visibility" title="Show/Hide Password">
+                                <!-- Eye Icon -->
+                                <svg class="eye-icon" viewBox="0 0 24 24">
+                                    <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
+                                </svg>
+                            </button>
+                            <!-- Copy Button -->
+                            <button id="copy-btn" class="btn-icon" aria-label="Copy Password to Clipboard" title="Copy Password">
+                                <span class="tooltip" id="copy-tooltip">Copied!</span>
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
+                                </svg>
+                            </button>
+                            <!-- Regenerate Button -->
+                            <button id="regenerate-btn" class="btn-icon" aria-label="Regenerate Password" title="Regenerate Password">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M17.65 6.35A7.958 7.958 0 0 0 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0 1 12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Generator Controls -->
+                <section class="glass-panel generator-controls">
+                    <h2 class="section-title">
+                        <svg viewBox="0 0 24 24"><path d="M19.43 12.98c.04-.32.07-.64.07-.98s-.03-.66-.07-.98l2.11-1.65c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.3-.61-.22l-2.49 1c-.52-.4-1.08-.73-1.69-.98l-.38-2.65C14.46 2.18 14.25 2 14 2h-4c-.25 0-.46.18-.49.42l-.38 2.65c-.61.25-1.17.59-1.69.98l-2.49-1c-.23-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64l2.11 1.65c-.04.32-.07.65-.07.98s.03.66.07.98l-2.11 1.65c-.19.15-.24.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1c.52.4 1.08.73 1.69.98l.38 2.65c.03.24.24.42.49.42h4c.25 0 .46-.18.49-.42l.38-2.65c.61-.25 1.17-.59 1.69-.98l2.49 1c.23.09.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.65zM12 15.5c-1.93 0-3-1.07-3-3s1.07-3 3-3 3 1.07 3 3-1.07 3-3 3z"/></svg>
+                        Generator Parameters
+                    </h2>
+
+                    <!-- Length Slider -->
+                    <div class="slider-group">
+                        <div class="slider-header">
+                            <span class="slider-label">Password Length</span>
+                            <div class="length-val-container">
+                                <input type="number" id="length-number" class="length-number-input" min="4" max="64" value="16">
+                            </div>
+                        </div>
+                        <input type="range" id="length-slider" class="range-slider" min="4" max="64" value="16">
+                    </div>
+
+                    <!-- Parameter Toggles Grid -->
+                    <div class="options-grid">
+                        <label class="switch-label">
+                            <span class="switch-text">Uppercase Letters (A-Z)</span>
+                            <span class="switch-control">
+                                <input type="checkbox" id="opt-uppercase" checked>
+                                <span class="switch-slider"></span>
+                            </span>
+                        </label>
+                        <label class="switch-label">
+                            <span class="switch-text">Lowercase Letters (a-z)</span>
+                            <span class="switch-control">
+                                <input type="checkbox" id="opt-lowercase" checked>
+                                <span class="switch-slider"></span>
+                            </span>
+                        </label>
+                        <label class="switch-label">
+                            <span class="switch-text">Numbers (0-9)</span>
+                            <span class="switch-control">
+                                <input type="checkbox" id="opt-numbers" checked>
+                                <span class="switch-slider"></span>
+                            </span>
+                        </label>
+                        <label class="switch-label">
+                            <span class="switch-text">Special Symbols</span>
+                            <span class="switch-control">
+                                <input type="checkbox" id="opt-symbols" checked>
+                                <span class="switch-slider"></span>
+                            </span>
+                        </label>
+                        <label class="switch-label">
+                            <span class="switch-text">Exclude Similar (i, l, 1, o, 0)</span>
+                            <span class="switch-control">
+                                <input type="checkbox" id="opt-similar">
+                                <span class="switch-slider"></span>
+                            </span>
+                        </label>
+                        <label class="switch-label">
+                            <span class="switch-text">Avoid Repeated Characters</span>
+                            <span class="switch-control">
+                                <input type="checkbox" id="opt-repeated">
+                                <span class="switch-slider"></span>
+                            </span>
+                        </label>
+                    </div>
+
+                    <!-- Constraints Warning Display -->
+                    <div id="generator-warning" class="warning-message">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                            <path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/>
+                        </svg>
+                        <span id="warning-text">Adjusting settings to fulfill pool constraints.</span>
+                    </div>
+
+                    <!-- Trigger Button -->
+                    <button id="generate-btn" class="generate-btn">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+                        </svg>
+                        Generate Secure Password
+                    </button>
+                </section>
+            </div>
+            
+            <!-- Right Side: Metrics Dashboard -->
+            <div class="right-column" style="display: flex; flex-direction: column; gap: 2rem;">
+                
+                <section class="glass-panel stats-panel">
+                    <h2 class="section-title">
+                        <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></svg>
+                        Security Diagnostics
+                    </h2>
+
+                    <!-- Real-Time Strength Meter -->
+                    <div class="strength-section">
+                        <div class="strength-header">
+                            <span class="strength-title">Password Strength</span>
+                            <span id="strength-label" class="strength-label">Determining...</span>
+                        </div>
+                        <div class="strength-meter-bar">
+                            <div id="strength-fill" class="strength-fill"></div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Metrics Grid -->
+                    <div class="quick-stats-grid">
+                        <div class="stat-card">
+                            <span class="stat-label">Entropy</span>
+                            <span id="stat-entropy" class="stat-val">0 bits</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-label">Char Pool</span>
+                            <span id="stat-pool" class="stat-val">0</span>
+                        </div>
+                    </div>
+
+                    <!-- Crack Time Table -->
+                    <div class="crack-time-section">
+                        <span class="crack-headline">Time to Crack (Estimated)</span>
+                        <div class="crack-scenarios">
+                            <div class="scenario">
+                                <div class="scenario-name">
+                                    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.25z"/></svg>
+                                    Supercomputer (Offline)
+                                </div>
+                                <span id="crack-supercomputer" class="scenario-val">N/A</span>
+                            </div>
+                            <div class="scenario">
+                                <div class="scenario-name">
+                                    <svg viewBox="0 0 24 24"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H8V4h12v12z"/></svg>
+                                    Consumer PC (Brute Force)
+                                </div>
+                                <span id="crack-consumer" class="scenario-val">N/A</span>
+                            </div>
+                            <div class="scenario">
+                                <div class="scenario-name">
+                                    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                                    Online Service (Rate-limited)
+                                </div>
+                                <span id="crack-online" class="scenario-val">N/A</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Character Proportion Bar Indicators -->
+                    <div class="char-stats-section">
+                        <span class="char-stats-label">Character Distribution</span>
+                        <div class="char-stats-bar-group">
+                            <div class="char-bar-row">
+                                <span class="char-bar-name">Uppercase</span>
+                                <div class="char-bar-bg">
+                                    <div id="bar-uppercase" class="char-bar-fill char-bar-uppercase"></div>
+                                </div>
+                                <span id="cnt-uppercase" class="char-bar-count">0</span>
+                            </div>
+                            <div class="char-bar-row">
+                                <span class="char-bar-name">Lowercase</span>
+                                <div class="char-bar-bg">
+                                    <div id="bar-lowercase" class="char-bar-fill char-bar-lowercase"></div>
+                                </div>
+                                <span id="cnt-lowercase" class="char-bar-count">0</span>
+                            </div>
+                            <div class="char-bar-row">
+                                <span class="char-bar-name">Numbers</span>
+                                <div class="char-bar-bg">
+                                    <div id="bar-numbers" class="char-bar-fill char-bar-numbers"></div>
+                                </div>
+                                <span id="cnt-numbers" class="char-bar-count">0</span>
+                            </div>
+                            <div class="char-bar-row">
+                                <span class="char-bar-name">Symbols</span>
+                                <div class="char-bar-bg">
+                                    <div id="bar-symbols" class="char-bar-fill char-bar-symbols"></div>
+                                </div>
+                                <span id="cnt-symbols" class="char-bar-count">0</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- History Panel -->
+                <section class="glass-panel history-section">
+                    <div class="history-header">
+                        <h2 class="section-title">
+                            <svg viewBox="0 0 24 24"><path d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></svg>
+                            Session History
+                        </h2>
+                        <button id="clear-history-btn" class="clear-btn" title="Clear Password History">
+                            <svg viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+                            Clear
+                        </button>
+                    </div>
+                    <div id="history-container" class="history-list">
+                        <div class="history-empty">No passwords generated yet</div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+
+        <!-- Security Tips Section -->
+        <section class="glass-panel tips-section">
+            <h2 class="section-title">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                Cybersecurity Guidelines
+            </h2>
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <div class="tip-header">
+                        <svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+                        Use a Password Manager
+                    </div>
+                    <div class="tip-desc">
+                        Instead of memorizing complex passwords, store them in a secure local or cloud-based password manager. This allows you to use unique 16+ character passwords for every account.
+                    </div>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-header">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                        Never Reuse Credentials
+                    </div>
+                    <div class="tip-desc">
+                        Reusing passwords means a breach on a single minor website compromises all your major accounts (email, banking, socials). Always generate a fresh password for every new service.
+                    </div>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-header">
+                        <svg viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2zm-2 1H8v-6c0-2.48 1.51-4.5 4-4.5s4 2.02 4 4.5v6z"/></svg>
+                        Enable Multi-Factor (MFA)
+                    </div>
+                    <div class="tip-desc">
+                        Even the strongest password can be phished or intercepted. Enable Multi-Factor Authentication (MFA) or 2FA via authenticator apps or security keys on all critical accounts.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="footer-content">
+                <div class="footer-developer">
+                    Crafted by <strong>BakarCipher</strong>
+                    <a class="footer-link" href="https://www.linkedin.com/in/bakarcipher/" target="_blank" rel="noopener noreferrer">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M6.5 8.5h-3v12h3zM5 3a1.75 1.75 0 1 0 0 3.5A1.75 1.75 0 0 0 5 3zm15.5 10.2c0-3.3-1.8-4.9-4.2-4.9-1.8 0-2.8 1-3.3 1.8V8.5h-3v12h3v-6.2c0-1.6.7-2.6 2.2-2.6 1.4 0 2.1 1 2.1 2.6v6.2h3.2z"/>
+                        </svg>
+                        LinkedIn
+                    </a>
+                </div>
+                <div class="footer-copyright">© 2026 All Rights Reserved</div>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Main JavaScript Logic -->
+    <script src="script.js"></script>
+</body>
+</html>
